@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open in CardVault</title>
+<meta name="description" content="A showcase shared from CardVault, the trading card collection app. Open it in CardVault.">
+<meta property="og:site_name" content="CardVault">
+<meta property="og:title" content="A CardVault showcase">
+<meta property="og:description" content="Shared from CardVault, the trading card collection app. Tap to open it in CardVault.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://bill-bingus45.github.io/cardvault-site/cardvault-icon.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg: #f6f5fb; --surface: #ffffff; --text: #17152b; --muted: #55526e; --line: #e3e1ee; --accent: #002661; --button: #2453d6; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #070612; --surface: #12101f; --text: #ecebf5; --muted: #a9a6c2; --line: #26233b; --accent: #8fb3ff; --button: #4f7bff; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { background: linear-gradient(135deg, #070612 0%, #002661 100%); color: #fff; padding: 40px 16px 32px; }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+  .brand img { width: 44px; height: 44px; border-radius: 11px; }
+  h1 { font-size: clamp(1.6rem, 5vw, 2.1rem); line-height: 1.2; margin: 20px 0 6px; }
+  main { padding: 24px 16px 56px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px 20px; margin: 0 0 16px; }
+  .button { display: block; text-align: center; background: var(--button); color: #fff; text-decoration: none; font-weight: 700; padding: 14px 18px; border-radius: 999px; margin: 14px 0 0; }
+  .secondary { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+  p { margin: 8px 0; }
+  .muted { color: var(--muted); font-size: .95rem; }
+  a { color: var(--accent); }
+  [hidden] { display: none !important; }
+  footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 16px 40px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><img src="../cardvault-icon.png" alt="" width="44" height="44"><span>CardVault</span></div>
+    <h1 id="title">Open in CardVault</h1>
+    <p id="subtitle">Something was shared with you from CardVault, the trading card collection app.</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card" id="open" hidden>
+    <p><strong id="what">This showcase</strong> opens in the CardVault app.</p>
+    <a class="button" id="open-button" href="#">Open in CardVault</a>
+    <p class="muted" id="android-note">On Android, if CardVault is installed it opens straight to it. You may be asked to sign in first; it opens straight after.</p>
+    <p class="muted" id="other-note" hidden>CardVault is an Android app. Open this link on an Android phone that has CardVault installed.</p>
+  </section>
+  <section class="card" id="get" hidden>
+    <p><strong>Don't have CardVault yet?</strong></p>
+    <p class="muted">CardVault is in closed testing on Google Play. Testers join with this link, then install CardVault and open the shared link again.</p>
+    <a class="button secondary" href="https://play.google.com/apps/testing/com.cturn.cardvault">Get CardVault on Google Play</a>
+  </section>
+  <section class="card" id="invalid" hidden>
+    <p><strong>This link isn't valid.</strong></p>
+    <p class="muted">It may have been copied incompletely. Ask the person who shared it to send it again.</p>
+  </section>
+  <section class="card">
+    <p class="muted">Showcases are shown only in the app, to the people their owner chose. This page never shows them.
+      <a href="../">About CardVault</a> · <a href="../privacy/">Privacy</a> · Help: <a href="mailto:cardvault913@gmail.com">cardvault913@gmail.com</a></p>
+  </section>
+</main>
+<footer>© 2026 CardVault Trading</footer>
+<script>
+(function () {
+  // The same checks as the app (src/features/sharing/links.ts): a showcase or binder id, or a username.
+  var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+  var USERNAME = /^[a-z0-9_]{3,20}$/;
+  var params = new URLSearchParams(location.search);
+  var kinds = [['post', UUID, 'This showcase'], ['binder', UUID, 'This binder'], ['collector', USERNAME, 'This collector’s showcase page']];
+  var target = null;
+  for (var i = 0; i < kinds.length; i++) {
+    var value = (params.get(kinds[i][0]) || '').trim().toLowerCase();
+    if (value) { target = kinds[i][1].test(value) ? { key: kinds[i][0], value: value, label: kinds[i][2] } : null; break; }
+  }
+  var show = function (id) { document.getElementById(id).hidden = false; };
+  if (!target) {
+    document.getElementById('title').textContent = 'Link not valid';
+    show('invalid');
+    show('get');
+    return;
+  }
+  var query = target.key + '=' + encodeURIComponent(target.value);
+  var noApp = params.get('noapp') === '1';
+  var fallback = location.origin + location.pathname + '?' + query + '&noapp=1';
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  // Android: an intent link opens CardVault when installed, else comes back here with noapp=1.
+  var appLink = isAndroid
+    ? 'intent://open?' + query + '#Intent;scheme=cardvault;package=com.cturn.cardvault;S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end'
+    : 'cardvault://open?' + query;
+  document.getElementById('what').textContent = target.label;
+  document.getElementById('open-button').href = appLink;
+  if (!isAndroid) { document.getElementById('android-note').hidden = true; show('other-note'); }
+  show('open');
+  if (noApp || !isAndroid) show('get');
+  // Try once automatically on Android (browsers may require the tap instead; the button stays).
+  if (isAndroid && !noApp) setTimeout(function () { location.href = appLink; }, 300);
+})();
+</script>
+</body>
+</html>
