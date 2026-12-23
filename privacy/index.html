@@ -47,7 +47,7 @@
   <div class="wrap">
     <div class="brand"><span class="mark" aria-hidden="true">CV</span><span>CardVault</span></div>
     <h1>Privacy Policy</h1>
-    <p class="updated">Version 1.1 · Effective 2 December 2026</p>
+    <p class="updated">Version 1.2 · Effective 23 December 2026</p>
   </div>
 </header>
 
@@ -98,8 +98,12 @@
     </ul>
     <h3>Scans and your scan allowance</h3>
     <ul>
-      <li>For each counted scan: a scan identifier, when it happened, whether it used one of your free scans, and a fingerprint of the scanned image (a one-way code that can't be turned back into the image). We use these to count your 100 free scans and to make sure a scan is never counted twice.</li>
+      <li>For each counted scan: a scan identifier, when it happened, whether it used one of your free scans, and, for scans from versions of CardVault before December 2026, a fingerprint of the scanned image (a one-way code that can't be turned back into the image). We use these to count your 100 free scans and to make sure a scan is never counted twice.</li>
       <li>How many free scans you've used and your total number of scans.</li>
+    </ul>
+    <h3>Account email delivery</h3>
+    <ul>
+      <li>For account emails we send (sign-up codes and password resets): whether each was sent, delivered, delayed, bounced or marked as spam, and when, with a one-way fingerprint of your email address (not the address itself). We use these to detect delivery problems, and delete them after 90 days.</li>
     </ul>
     <h3>Searches</h3>
     <ul>
@@ -128,7 +132,7 @@
     <ul>
       <li>The scanner uses your camera only while it is open. It finds the card, takes a photo, and straightens and crops it to the card.</li>
       <li>You can instead choose a photo of a card from your gallery. Android's photo picker gives CardVault only the one photo you choose, never access to your other photos. CardVault makes an upright working copy of it in its private storage and handles it exactly like a camera scan.</li>
-      <li><strong>Card recognition:</strong> the cropped card image is sent over an encrypted connection to our server, which sends it to our card recognition provider, CardSight AI, Inc. (United States), to identify the card. Neither our server nor our database keeps the image. CardSight AI receives the image only, never your email address or account details. CardSight AI's terms allow it to keep submitted images under its own retention policies and to use them to train and improve its recognition models.</li>
+      <li><strong>Card recognition:</strong> CardVault identifies the card on your phone. The card's picture is compared with CardVault's catalogue by a recognition model inside the app, and the photo isn't sent to CardVault's server or to any recognition service. When you add the card, only the card's catalogue id and a scan identifier are sent to our server, which counts the scan towards your free scans. Versions of CardVault before December 2026 sent the cropped card image to our server, which sent it to CardSight AI, Inc. (United States) to identify the card; since 19 December 2026 our server no longer passes images on and doesn't keep them.</li>
       <li><strong>Reading the printed text:</strong> CardVault also reads the card's printed name and number on your phone, using Google ML Kit text recognition. This happens on the device, and the image isn't sent anywhere for it. ML Kit sends Google limited diagnostic information about its own use: device model and OS version, the app's package and version, performance and error information, and a per-installation identifier that isn't intended to identify you or your device. It doesn't send the image.</li>
       <li>The photo stays in the app's private storage on your phone, which other apps can't read. Android clears it over time, and it's removed if you clear the app's storage or uninstall the app.</li>
     </ul>
@@ -191,8 +195,7 @@
         <thead><tr><th>Service</th><th>What it does</th><th>What it receives</th></tr></thead>
         <tbody>
           <tr><td>Supabase</td><td>Database, sign-in and our server functions</td><td>All account, collection, community, scan and subscription information described above</td></tr>
-          <tr><td>Resend (Plus Five Five, Inc.)</td><td>Delivers account emails for our sign-in provider</td><td>Your email address and the email's contents (such as a verification code)</td></tr>
-          <tr><td>CardSight AI, Inc.</td><td>Identifies the card in a scan</td><td>The cropped card image only</td></tr>
+          <tr><td>Resend (Plus Five Five, Inc.)</td><td>Delivers account emails for our sign-in provider and reports their delivery status</td><td>Your email address and the email's contents (such as a verification code)</td></tr>
           <tr><td>Google (Google Play)</td><td>Subscription payments</td><td>Your purchase and your CardVault account identifier</td></tr>
           <tr><td>Google (ML Kit)</td><td>On-device text reading</td><td>Diagnostic information about ML Kit's use (see section 2), never images</td></tr>
         </tbody>
@@ -203,10 +206,10 @@
 
   <section class="card" id="overseas">
     <h2>8. Where your information is stored</h2>
-    <p>Your account, collection, community, scan and subscription information is stored with Supabase in its Sydney, Australia region (Amazon Web Services). For members in Australia, our server functions, including card recognition requests, also run in Sydney.</p>
+    <p>Your account, collection, community, scan and subscription information is stored with Supabase in its Sydney, Australia region (Amazon Web Services). For members in Australia, our server functions also run in Sydney.</p>
     <p>Some information is processed outside Australia:</p>
     <ul>
-      <li><strong>United States:</strong> Resend (your email address and account emails) and CardSight AI (card images you scan).</li>
+      <li><strong>United States:</strong> Resend (your email address and account emails).</li>
       <li><strong>Google:</strong> payment, subscription and ML Kit diagnostic information is processed by Google in the countries where it operates.</li>
     </ul>
     <p>We choose established providers that protect the information they handle, and we send each one only what it needs.</p>
@@ -246,7 +249,7 @@
     <ul>
       <li>If another member reported your post or comment, their report keeps a copy of the reported content so it can still be reviewed. Its link to your account is removed.</li>
       <li>Copies in our database backups, until those backups are deleted.</li>
-      <li>Card images previously sent to CardSight AI, under CardSight AI's own retention policies (section 2).</li>
+      <li>Card images sent to CardSight AI, Inc. by versions of CardVault before December 2026, under CardSight AI's own retention policies (section 2).</li>
     </ul>
     <p><strong>Google Play subscriptions:</strong> deleting your account doesn't cancel a subscription. Cancel it in the Google Play Store app under <strong>Payments &amp; subscriptions → Subscriptions</strong>.</p>
   </section>
@@ -255,6 +258,7 @@
     <h2>11. How long we keep information</h2>
     <ul>
       <li>Account, collection, community, scan, subscription and complimentary Premium information: while you have an account, until you delete it (section 10).</li>
+      <li>Account email delivery records: 90 days.</li>
       <li>Community reports: there is no fixed period. A report is kept until the member who made it deletes their account, unless we remove it sooner.</li>
       <li>Database backups: before updates to CardVault, we make full copies of the database, which include personal information. They are stored securely on a computer controlled by CardVault Trading and have no fixed deletion schedule. Our database provider, Supabase, may also keep backups under its own policies.</li>
     </ul>
